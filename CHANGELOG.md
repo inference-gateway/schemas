@@ -3,6 +3,30 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.15.0](https://github.com/inference-gateway/schemas/compare/v1.14.1...v1.15.0) (2026-11-29)
+
+### Features
+
+* **openapi:** add telemetry_team_from_claim setting ([#340](https://github.com/inference-gateway/schemas/issues/340)) ([68be535](https://github.com/inference-gateway/schemas/commit/68be5353f9fc8193936ae55aeae586f8d287ddfd)), references [inference-gateway/inference-gateway#953](https://github.com/inference-gateway/inference-gateway/issues/953) [inference-gateway/inference-gateway#952](https://github.com/inference-gateway/inference-gateway/issues/952)
+
+### Improvements
+
+* apply code readability guidelines ([#335](https://github.com/inference-gateway/schemas/issues/335)) ([9d18661](https://github.com/inference-gateway/schemas/commit/9d1866132f16f2c9e4c63d82531f16eb249fcee6))
+
+### Documentation
+
+* **agents:** add code readability guidelines ([#333](https://github.com/inference-gateway/schemas/issues/333)) ([60bcb53](https://github.com/inference-gateway/schemas/commit/60bcb53fcd74e8f7e06f2c2da3acd6537de0ca6c))
+* **agents:** document the sync downstream orchestrator and format task ([#337](https://github.com/inference-gateway/schemas/issues/337)) ([c9a0488](https://github.com/inference-gateway/schemas/commit/c9a04884f898eaaac3d7bd31c7c30ed1aac46c89))
+
+### Misc
+
+* **deps-dev:** bump semantic-release ([#339](https://github.com/inference-gateway/schemas/issues/339)) ([b551fe1](https://github.com/inference-gateway/schemas/commit/b551fe178ab8256b753e6ec4deff212ee15d6810))
+* **deps:** bump the github-actions group with 2 updates ([#338](https://github.com/inference-gateway/schemas/issues/338)) ([d77d625](https://github.com/inference-gateway/schemas/commit/d77d625b989831ca9ca84a4770597ca5ccfc7a1d))
+
+### Continuous Integration
+
+* set up orchestrators from repos.yaml ([#336](https://github.com/inference-gateway/schemas/issues/336)) ([88d5d11](https://github.com/inference-gateway/schemas/commit/88d5d1165d46a4d362f89c4d17be739d38146ed2))
+
 ## [1.14.1](https://github.com/inference-gateway/schemas/compare/v1.14.0...v1.14.1) (2026-11-17)
 
 ### Bug Fixes
