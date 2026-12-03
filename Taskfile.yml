@@ -8,12 +8,13 @@ tasks:
     silent: true
 
   mcp-schema-download:
-    desc: "Download the MCP schema for the pinned protocol version and convert to YAML"
+    desc: "Download the MCP schema (pin with MCP_REF=<commit SHA>) for the pinned protocol version and convert to YAML"
     vars:
       MCP_PROTOCOL_VERSION: "2026-07-28"
+      MCP_REF: '{{.MCP_REF | default "38353251fab3bdeead03dd8283b9e66076ce1a7f"}}'
     cmds:
       - bun install
-      - curl -fsSL -o mcp/mcp-schema.json https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/refs/heads/main/schema/{{.MCP_PROTOCOL_VERSION}}/schema.json
+      - curl -fsSL -o mcp/mcp-schema.json https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/{{.MCP_REF}}/schema/{{.MCP_PROTOCOL_VERSION}}/schema.json
       - |
         echo "Converting JSON schema to YAML format"
         bun -e "
