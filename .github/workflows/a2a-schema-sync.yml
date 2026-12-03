@@ -54,13 +54,21 @@ jobs:
           cache: false
 
       - name: Install Task
-        run: sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin v3.48.0
+        uses: arduino/setup-task@v3.0.0
+        with:
+          version: 3.48.0
 
       - name: Install buf
         run: |
           BUF_VERSION=1.70.0
-          curl -sSL "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-Linux-x86_64" -o /usr/local/bin/buf
-          sudo chmod +x /usr/local/bin/buf
+          mkdir -p /tmp/buf-install
+          cd /tmp/buf-install
+          curl --silent --show-error --location "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/buf-Linux-x86_64" --output buf-Linux-x86_64
+          curl --silent --show-error --location "https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/sha256.txt" --output sha256.txt
+          grep -E '^([0-9a-f]{64})  buf-Linux-x86_64$' sha256.txt > buf-Linux-x86_64.check
+          sha256sum --check buf-Linux-x86_64.check
+          chmod +x buf-Linux-x86_64
+          sudo mv buf-Linux-x86_64 /usr/local/bin/buf
 
       - name: Download and convert A2A schema
         run: task a2a-schema-download A2A_REF="${A2A_REF}"
