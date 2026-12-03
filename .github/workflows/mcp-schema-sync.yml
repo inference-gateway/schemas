@@ -43,7 +43,9 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Install Task
-        run: sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin v3.48.0
+        uses: arduino/setup-task@v3.0.0
+        with:
+              version: 3.48.0
 
       - name: Download and convert MCP schema
         run: task mcp-schema-download
