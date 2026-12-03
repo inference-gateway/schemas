@@ -74,13 +74,7 @@ jobs:
 
       - name: Add PR to Roadmap 2026 project (QA)
         if: steps.cpr.outputs.pull-request-number
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          PR_URL: ${{ steps.cpr.outputs.pull-request-url }}
-        run: |
-          item_id=$(gh project item-add 7 --owner ${{ github.repository_owner }} --url "$PR_URL" --format json --jq '.id')
-          gh project item-edit \
-            --id "$item_id" \
-            --project-id PVT_kwDOC6ve6c4BNnSt \
-            --field-id PVTSSF_lADOC6ve6c4BNnStzg8jqxU \
-            --single-select-option-id 0a18abd7
+        uses: ./.github/actions/add-to-roadmap-qa
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          url: ${{ steps.cpr.outputs.pull-request-url }}

@@ -1,0 +1,31 @@
+---
+name: Add to Roadmap 2026 (QA)
+description: Adds an issue or PR to the org Roadmap 2026 board (project 8) and sets its Status to QA.
+
+inputs:
+  url:
+    description: URL of the issue or pull request to add.
+    required: true
+  token:
+    description: Token with organization projects read & write access.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        ITEM_URL: ${{ inputs.url }}
+        OWNER: ${{ github.repository_owner }}
+        ROADMAP_PROJECT_NUMBER: '8'
+        ROADMAP_PROJECT_ID: PVT_kwDOC6ve6c4BljlM
+        STATUS_FIELD_ID: PVTSSF_lADOC6ve6c4BljlMzhkP_8Y
+        STATUS_QA_OPTION_ID: 0a18abd7
+      run: |
+        item_id=$(gh project item-add "$ROADMAP_PROJECT_NUMBER" --owner "$OWNER" --url "$ITEM_URL" --format json --jq '.id')
+        gh project item-edit \
+          --id "$item_id" \
+          --project-id "$ROADMAP_PROJECT_ID" \
+          --field-id "$STATUS_FIELD_ID" \
+          --single-select-option-id "$STATUS_QA_OPTION_ID"
