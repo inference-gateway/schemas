@@ -3,6 +3,29 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.15.1](https://github.com/inference-gateway/schemas/compare/v1.15.0...v1.15.1) (2026-12-04)
+
+### Improvements
+
+* **ci:** run release with the package.json toolchain ([#354](https://github.com/inference-gateway/schemas/issues/354)) ([dc9b6bb](https://github.com/inference-gateway/schemas/commit/dc9b6bb135e36d88b67e71b1975333aecd7b12fa))
+* **scripts:** share one schema walker in process-bundle ([#353](https://github.com/inference-gateway/schemas/issues/353)) ([192ccca](https://github.com/inference-gateway/schemas/commit/192ccca734dd55c0502b6ab7455cd8e740eed7dd))
+
+### Documentation
+
+* **openapi:** describe the pinned llama-tts binary for auto download ([#357](https://github.com/inference-gateway/schemas/issues/357)) ([40c4f7a](https://github.com/inference-gateway/schemas/commit/40c4f7a16f4df769c4304cfbc6f7a5e8ac70f043)), closes [#350](https://github.com/inference-gateway/schemas/issues/350)
+* **openapi:** document the /proxy request header allow-list ([#358](https://github.com/inference-gateway/schemas/issues/358)) ([c8a63ef](https://github.com/inference-gateway/schemas/commit/c8a63ef0419c8022abe49eec811db8b0c0e3bd30))
+
+### Misc
+
+* **deps-dev:** bump markdownlint-cli ([#348](https://github.com/inference-gateway/schemas/issues/348)) ([4e4281f](https://github.com/inference-gateway/schemas/commit/4e4281fa4856b9364e31abb3d71af669cde8d120))
+
+### Continuous Integration
+
+* **sync:** add sync prs to the roadmap 2026 board via a shared action ([#355](https://github.com/inference-gateway/schemas/issues/355)) ([ef8be35](https://github.com/inference-gateway/schemas/commit/ef8be359aa97d5cf965e3a430a9f519c3ffd2b3f)), closes [#344](https://github.com/inference-gateway/schemas/issues/344)
+* **sync:** bump a2a sync go, task and buf pins ([#356](https://github.com/inference-gateway/schemas/issues/356)) ([0c3324b](https://github.com/inference-gateway/schemas/commit/0c3324bb24307ab10b51a1e11f19c7badf0b6dbd))
+* **sync:** use read-only token and non-persisted credentials ([#352](https://github.com/inference-gateway/schemas/issues/352)) ([5e86490](https://github.com/inference-gateway/schemas/commit/5e8649025105771fa981a3a0402325f4f0fbc5d4))
+* **sync:** verify sync tooling downloads and pin the MCP schema ref ([#351](https://github.com/inference-gateway/schemas/issues/351)) ([ed8dc6e](https://github.com/inference-gateway/schemas/commit/ed8dc6e32cde9f8141bd77392a1e88bf6f9bc117))
+
 ## [1.15.0](https://github.com/inference-gateway/schemas/compare/v1.14.1...v1.15.0) (2026-11-29)
 
 ### Features
