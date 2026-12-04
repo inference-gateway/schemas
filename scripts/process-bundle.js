@@ -32,56 +32,46 @@ files.forEach(bundleFile => {
   }
 });
 
-const cleanDescriptions = (obj) => {
-  if (typeof obj !== 'object' || obj === null) return;
-  for (const key in obj) {
-    if (key === 'description' && typeof obj[key] === 'string') {
-      let cleaned = obj[key]
-        .replace(/--8<--\s*\[start:\w+\]\s*/g, '')
-        .replace(/\s*--8<--\s*\[end:\w+\]/g, '')
-        .trim();
-      if (cleaned === '') {
-        delete obj[key];
-      } else {
-        obj[key] = cleaned;
-      }
-    } else if (typeof obj[key] === 'object') {
-      cleanDescriptions(obj[key]);
-    }
-  }
-};
-cleanDescriptions(schema);
-
 const normalized = {};
 for (const [key, value] of Object.entries(schema.definitions)) {
   normalized[stripGeneratedNaming(key)] = value;
 }
 schema.definitions = normalized;
 
-const normalizeRefs = (obj) => {
-  if (typeof obj !== 'object' || obj === null) return;
-  for (const key in obj) {
-    if (key === '$ref' && typeof obj[key] === 'string') {
-      obj[key] = stripGeneratedNaming(obj[key].replace('#/$defs/', '#/definitions/'));
-    } else if (typeof obj[key] === 'object') {
-      normalizeRefs(obj[key]);
-    }
-  }
+/** Calls visit on every object or array in the tree, parent before children, so a visitor can prune what gets walked. */
+const walkNodes = (node, visit) => {
+  if (typeof node !== 'object' || node === null) return;
+  visit(node);
+  Object.values(node).forEach(child => walkNodes(child, visit));
 };
-normalizeRefs(schema);
 
-const removePatternProps = (obj) => {
-  if (typeof obj !== 'object' || obj === null) return;
-  if (obj.patternProperties) {
-    delete obj.patternProperties;
-  }
-  for (const key in obj) {
-    if (typeof obj[key] === 'object') {
-      removePatternProps(obj[key]);
-    }
+/** Strips MkDocs snippet markers from a description and drops it when nothing is left. */
+const cleanDescription = (node) => {
+  if (typeof node.description !== 'string') return;
+  const cleaned = node.description
+    .replace(/--8<--\s*\[start:\w+\]\s*/g, '')
+    .replace(/\s*--8<--\s*\[end:\w+\]/g, '')
+    .trim();
+  if (cleaned === '') {
+    delete node.description;
+  } else {
+    node.description = cleaned;
   }
 };
-removePatternProps(schema);
+
+/** Points a $ref at the merged definitions under their stripped names. */
+const normalizeRef = (node) => {
+  if (typeof node.$ref !== 'string') return;
+  node.$ref = stripGeneratedNaming(node.$ref.replace('#/$defs/', '#/definitions/'));
+};
+
+/** Drops patternProperties, which downstream code generators cannot handle. */
+const removePatternProperties = (node) => {
+  if (node.patternProperties) delete node.patternProperties;
+};
+
+const NODE_RULES = [removePatternProperties, cleanDescription, normalizeRef];
+walkNodes(schema, node => NODE_RULES.forEach(rule => rule(node)));
 
 const sortedSchema = sortKeysDeep(schema);
 fs.writeFileSync(A2A_SCHEMA_JSON, JSON.stringify(sortedSchema, null, 2));
