@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.17.0](https://github.com/inference-gateway/schemas/compare/v1.16.0...v1.17.0) (2026-12-05)
+
+### Features
+
+* **openapi:** add modality filters to get /models and the local provider for built-in engines ([#361](https://github.com/inference-gateway/schemas/issues/361)) ([e0d6560](https://github.com/inference-gateway/schemas/commit/e0d6560efafbeb1c745295c4cf3bee4712db8748))
+
 ## [1.16.0](https://github.com/inference-gateway/schemas/compare/v1.15.1...v1.16.0) (2026-12-05)
 
 ### Features
