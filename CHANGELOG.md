@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.16.0](https://github.com/inference-gateway/schemas/compare/v1.15.1...v1.16.0) (2026-12-05)
+
+### Features
+
+* **openapi:** add /audio/transcriptions operation mirroring the OpenAI API ([#359](https://github.com/inference-gateway/schemas/issues/359)) ([f7787f8](https://github.com/inference-gateway/schemas/commit/f7787f87299df6c01d4d3f57c2aa1354e63bfa53))
+
 ## [1.15.1](https://github.com/inference-gateway/schemas/compare/v1.15.0...v1.15.1) (2026-12-04)
 
 ### Improvements
