@@ -1,7 +1,5 @@
-const fs = require('fs');
-const yaml = require('js-yaml');
-const sortKeysDeep = require('./sort-keys.js');
-const { A2A_SCHEMA_JSON, A2A_SCHEMA_YAML, YAML_NO_WRAP } = require('./paths.js');
+const { readA2ASchema, writeA2ASchema } = require('./a2a-schema.js');
+const { A2A_SCHEMA_YAML } = require('./paths.js');
 
 const requiredFieldsMap = require('./parse-proto-required.js');
 
@@ -22,7 +20,7 @@ function replaceRequiredWithAnnotations(definitions) {
   }
 }
 
-const schema = yaml.load(fs.readFileSync(A2A_SCHEMA_YAML, 'utf8'));
+const schema = readA2ASchema();
 
 const missingTypes = Object.keys(requiredFieldsMap).filter((typeName) => !schema.definitions[typeName]);
 if (missingTypes.length > 0) {
@@ -33,8 +31,6 @@ if (missingTypes.length > 0) {
 
 replaceRequiredWithAnnotations(schema.definitions);
 
-const sortedSchema = sortKeysDeep(schema);
-fs.writeFileSync(A2A_SCHEMA_YAML, yaml.dump(sortedSchema, YAML_NO_WRAP));
-fs.writeFileSync(A2A_SCHEMA_JSON, JSON.stringify(sortedSchema, null, 2));
+writeA2ASchema(schema);
 
 console.log('\n✓ Schema updated with required fields');

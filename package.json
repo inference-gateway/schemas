@@ -16,7 +16,7 @@
     "lint:fix": "markdownlint '**/*.md' --fix",
     "format": "prettier --write '**/*.yaml'",
     "openapi:format": "prettier --write openapi.yaml",
-    "openapi:lint": "bunx @stoplight/spectral-cli lint --verbose openapi.yaml",
+    "openapi:lint": "spectral lint --verbose openapi.yaml",
     "check-reachable": "bun scripts/check-reachable.js",
     "release": "semantic-release",
     "release:dry": "semantic-release --dry-run --no-ci"
@@ -29,6 +29,7 @@
     "@semantic-release/exec": "^7.1.0",
     "@semantic-release/git": "^11.0.1",
     "@semantic-release/github": "^12.0.11",
+    "@stoplight/spectral-cli": "6.17.1",
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "markdownlint-cli": "^0.50.1",
     "prettier": "3.10.1",
