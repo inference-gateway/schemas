@@ -19,9 +19,9 @@ tasks:
         echo "Converting JSON schema to YAML format"
         bun -e "
           const fs = require('fs');
-          const yaml = require('js-yaml');
+          const dumpYaml = require('./scripts/dump-yaml.js');
           const json = JSON.parse(fs.readFileSync('mcp/mcp-schema.json', 'utf8'));
-          fs.writeFileSync('mcp/mcp-schema.yaml', yaml.dump(json, {lineWidth: -1}));
+          fs.writeFileSync('mcp/mcp-schema.yaml', dumpYaml(json));
         "
       - task: format
 

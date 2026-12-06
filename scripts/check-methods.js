@@ -1,6 +1,6 @@
 const fs = require('fs');
-const yaml = require('js-yaml');
-const { A2A_JSONRPC_PROTO, A2A_PROTO, A2A_SCHEMA_YAML } = require('./paths.js');
+const { readA2ASchema } = require('./a2a-schema.js');
+const { A2A_JSONRPC_PROTO, A2A_PROTO } = require('./paths.js');
 
 /**
  * Lists the rpc names of `service A2AService`, which A2A v1.0 uses verbatim as JSON-RPC method
@@ -15,7 +15,7 @@ function serviceMethods(protoContent) {
 }
 
 const rpcs = serviceMethods(fs.readFileSync(A2A_PROTO, 'utf8'));
-const schema = yaml.load(fs.readFileSync(A2A_SCHEMA_YAML, 'utf8'));
+const schema = readA2ASchema();
 const methods = schema.definitions.JSONRPCRequest.properties.method.enum;
 const missing = rpcs.filter((rpc) => !methods.includes(rpc));
 const extra = methods.filter((method) => !rpcs.includes(method));
