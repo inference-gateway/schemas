@@ -75,7 +75,7 @@ Env vars follow `{UPPER_SNAKE_PROVIDER}_API_URL` / `_API_KEY`.
 
 ## A2A generation pipeline
 
-`task a2a-schema-download` downloads `a2a/a2a.proto`, `buf.yaml` and `buf.lock` from `a2aproject/A2A` at `A2A_REF`, then runs four stages over it and the hand-written `a2a/a2a-jsonrpc.proto` - the `scripts/` stages do what `buf`/`protoc-gen-jsonschema` alone can't (`scripts/sort-keys.js` gives both scripts deterministic key order - `check-reachable.js` belongs to `openapi.yaml`, not A2A).
+`task a2a-schema-download` downloads `a2a/a2a.proto`, `buf.yaml` and `buf.lock` from `a2aproject/A2A` at `A2A_REF`, then runs four stages over it and the hand-written `a2a/a2a-jsonrpc.proto` - the `scripts/` stages do what `buf`/`protoc-gen-jsonschema` alone can't (`scripts/a2a-schema.js` is the one place every stage reads and writes `a2a-schema.{json,yaml}` - key-sorted via `scripts/sort-keys.js`, YAML unwrapped via `scripts/dump-yaml.js`, which the MCP sync reuses - `check-reachable.js` belongs to `openapi.yaml`, not A2A).
 
 1. **`buf generate`** - emits per-message `*.jsonschema.strict.bundle.json` files into `a2a/` (`target=json-strict-bundle`).
 2. **`scripts/process-bundle.js`** - merges the bundles into one `a2a-schema.{json,yaml}` under `definitions:`, then strips MkDocs `--8<-- [start:X]` / `[end:X]` snippet markers from descriptions (upstream dropped them in v1.0.1, so this is currently a no-op kept for future revisions) - strips the `lf.a2a.v1.` and `google.protobuf.` prefixes from definition keys **and** `$ref`s (only those two - a further upstream package rename needs this script updated) - rewrites `#/$defs/` -> `#/definitions/` - deletes `patternProperties` (downstream codegen can't handle them) - and removes the bundle files.
