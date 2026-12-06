@@ -18,6 +18,7 @@
     "openapi:format": "prettier --write openapi.yaml",
     "openapi:lint": "spectral lint --verbose openapi.yaml",
     "check-reachable": "bun scripts/check-reachable.js",
+    "check-proto-required": "bun scripts/parse-proto-required.js",
     "release": "semantic-release",
     "release:dry": "semantic-release --dry-run --no-ci"
   },

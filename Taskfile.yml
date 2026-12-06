@@ -91,6 +91,11 @@ tasks:
     cmds:
       - bun run check-reachable
 
+  check-proto-required:
+    desc: "Self-check the A2A proto REQUIRED-field parser against inline fixtures"
+    cmds:
+      - bun run check-proto-required
+
   release:dry:
     desc: "Preview the next release locally (semantic-release dry run)"
     cmds:
