@@ -3,6 +3,24 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.17.1](https://github.com/inference-gateway/schemas/compare/v1.17.0...v1.17.1) (2026-12-06)
+
+### Improvements
+
+* **a2a:** fail instead of warn on unmatched required fields ([#373](https://github.com/inference-gateway/schemas/issues/373)) ([bb1e8fa](https://github.com/inference-gateway/schemas/commit/bb1e8faeeca9eae2615b19064dd78da383774445)), closes [#364](https://github.com/inference-gateway/schemas/issues/364)
+* **a2a:** make parse-proto-required a pure parser with fixtures ([#374](https://github.com/inference-gateway/schemas/issues/374)) ([5f497d2](https://github.com/inference-gateway/schemas/commit/5f497d21632f2088b4ca83b0ec4224e1bc932503)), closes [#365](https://github.com/inference-gateway/schemas/issues/365)
+* **deps:** run openapi lint with locked spectral-cli 6.17.1 ([#371](https://github.com/inference-gateway/schemas/issues/371)) ([74190a0](https://github.com/inference-gateway/schemas/commit/74190a02a324a369911138a23cf1ef8cb17e485a)), closes [#367](https://github.com/inference-gateway/schemas/issues/367)
+* **openapi:** mark model include-only fields x-omitempty ([#369](https://github.com/inference-gateway/schemas/issues/369)) ([3f11394](https://github.com/inference-gateway/schemas/commit/3f1139470bb0660e61f3a1d647986141948436b2))
+* **scripts:** share a2a schema read/write and yaml no-wrap dump ([#370](https://github.com/inference-gateway/schemas/issues/370)) ([8437273](https://github.com/inference-gateway/schemas/commit/8437273a23dafc78a478ef921334bf68b5d2ac96))
+
+### Misc
+
+* **deps:** bump flox dependencies to latest ([#362](https://github.com/inference-gateway/schemas/issues/362)) ([f137464](https://github.com/inference-gateway/schemas/commit/f137464a37f4de14b70e84bd0052ededfd827887))
+
+### Continuous Integration
+
+* **sync:** bump task to 3.55.0 in the schema sync workflows ([#372](https://github.com/inference-gateway/schemas/issues/372)) ([1a43b05](https://github.com/inference-gateway/schemas/commit/1a43b050c6a97a85b284b97cde8d1b22a7c7296b)), closes [#366](https://github.com/inference-gateway/schemas/issues/366)
+
 ## [1.17.0](https://github.com/inference-gateway/schemas/compare/v1.16.0...v1.17.0) (2026-12-05)
 
 ### Features
