@@ -1,8 +1,9 @@
 /**
  * Returns the JSON name of a field statement annotated `(google.api.field_behavior) = REQUIRED` -
  * its `json_name` option, else its proto name in camelCase - or null for any other statement.
+ * Throws when an annotated statement has no recognizable field, so the sync fails loudly.
  */
-function requiredFieldName(statement) {
+function requiredFieldName(statement, messageName) {
   if (!statement.includes('(google.api.field_behavior) = REQUIRED')) {
     return null;
   }
@@ -11,7 +12,10 @@ function requiredFieldName(statement) {
     return jsonNameMatch[1];
   }
   const fieldMatch = statement.match(/(?:optional\s+|repeated\s+)?(?:map<[^>]+>|(?:\w+\.)*\w+)\s+(\w+)\s*=\s*\d+/);
-  return fieldMatch ? fieldMatch[1].replace(/_([a-z])/g, (_, letter) => letter.toUpperCase()) : null;
+  if (!fieldMatch) {
+    throw new Error(`Cannot parse REQUIRED field in message ${messageName}: ${statement.trim()}`);
+  }
+  return fieldMatch[1].replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
 }
 
 /**
@@ -47,7 +51,7 @@ function parseRequiredFields(protoContent) {
       continue;
     }
 
-    const fieldName = requiredFieldName(statement);
+    const fieldName = requiredFieldName(statement, currentMessage);
     if (fieldName) {
       (requiredFields[currentMessage] ??= []).push(fieldName);
     }
@@ -108,5 +112,10 @@ if (require.main === module) {
   for (const { rule, proto, expected } of PARSER_RULES) {
     assert.deepStrictEqual(parseRequiredFields(proto), expected, rule);
   }
-  console.log(`✓ parse-proto-required self-check passed (${PARSER_RULES.length} rules)`);
+  assert.throws(
+    () => parseRequiredFields(protoMessage('M', `oneof = 1 ${REQUIRED_OPTION};`)),
+    /Cannot parse REQUIRED field in message M/,
+    'throws on a REQUIRED statement without a recognizable field'
+  );
+  console.log(`✓ parse-proto-required self-check passed (${PARSER_RULES.length + 1} rules)`);
 }

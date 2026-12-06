@@ -1,14 +1,7 @@
 const fs = require('fs');
-const yaml = require('js-yaml');
-const sortKeysDeep = require('./sort-keys.js');
+const { readA2ASchema, writeA2ASchema } = require('./a2a-schema.js');
 const parseRequiredFields = require('./parse-proto-required.js');
-const {
-  A2A_JSONRPC_PROTO,
-  A2A_PROTO,
-  A2A_SCHEMA_JSON,
-  A2A_SCHEMA_YAML,
-  YAML_NO_WRAP,
-} = require('./paths.js');
+const { A2A_JSONRPC_PROTO, A2A_PROTO, A2A_SCHEMA_YAML } = require('./paths.js');
 
 const requiredFields = parseRequiredFields(
   [A2A_PROTO, A2A_JSONRPC_PROTO].map((file) => fs.readFileSync(file, 'utf8')).join('\n')
@@ -31,18 +24,17 @@ function replaceRequiredWithAnnotations(definitions) {
   }
 }
 
-const schema = yaml.load(fs.readFileSync(A2A_SCHEMA_YAML, 'utf8'));
+const schema = readA2ASchema();
 
-replaceRequiredWithAnnotations(schema.definitions || {});
-
-for (const typeName of Object.keys(requiredFields)) {
-  if (!schema.definitions || !schema.definitions[typeName]) {
-    console.warn(`⚠ Warning: Type ${typeName} not found in schema`);
-  }
+const missingTypes = Object.keys(requiredFields).filter((typeName) => !schema.definitions[typeName]);
+if (missingTypes.length > 0) {
+  throw new Error(
+    `Messages with REQUIRED annotations have no definition in ${A2A_SCHEMA_YAML}: [${missingTypes}]`
+  );
 }
 
-const sortedSchema = sortKeysDeep(schema);
-fs.writeFileSync(A2A_SCHEMA_YAML, yaml.dump(sortedSchema, YAML_NO_WRAP));
-fs.writeFileSync(A2A_SCHEMA_JSON, JSON.stringify(sortedSchema, null, 2));
+replaceRequiredWithAnnotations(schema.definitions);
+
+writeA2ASchema(schema);
 
 console.log('\n✓ Schema updated with required fields');

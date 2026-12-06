@@ -1,7 +1,6 @@
 const fs = require('fs');
-const yaml = require('js-yaml');
-const sortKeysDeep = require('./sort-keys.js');
-const { A2A_DIR, A2A_SCHEMA_JSON, A2A_SCHEMA_YAML, YAML_NO_WRAP } = require('./paths.js');
+const { writeA2ASchema } = require('./a2a-schema.js');
+const { A2A_DIR } = require('./paths.js');
 
 const BUNDLE_SUFFIX = '.jsonschema.strict.bundle.json';
 const DEFINITION_SUFFIX = '.jsonschema.strict.json';
@@ -73,9 +72,7 @@ const removePatternProperties = (node) => {
 const NODE_RULES = [removePatternProperties, cleanDescription, normalizeRef];
 walkNodes(schema, node => NODE_RULES.forEach(rule => rule(node)));
 
-const sortedSchema = sortKeysDeep(schema);
-fs.writeFileSync(A2A_SCHEMA_JSON, JSON.stringify(sortedSchema, null, 2));
-fs.writeFileSync(A2A_SCHEMA_YAML, yaml.dump(sortedSchema, YAML_NO_WRAP));
+writeA2ASchema(schema);
 
 files.forEach(f => fs.unlinkSync(`${A2A_DIR}/${f}`));
 
