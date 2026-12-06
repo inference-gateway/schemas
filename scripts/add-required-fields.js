@@ -24,13 +24,14 @@ function replaceRequiredWithAnnotations(definitions) {
 
 const schema = yaml.load(fs.readFileSync(A2A_SCHEMA_YAML, 'utf8'));
 
-replaceRequiredWithAnnotations(schema.definitions || {});
-
-for (const typeName of Object.keys(requiredFieldsMap)) {
-  if (!schema.definitions || !schema.definitions[typeName]) {
-    console.warn(`⚠ Warning: Type ${typeName} not found in schema`);
-  }
+const missingTypes = Object.keys(requiredFieldsMap).filter((typeName) => !schema.definitions[typeName]);
+if (missingTypes.length > 0) {
+  throw new Error(
+    `Messages with REQUIRED annotations have no definition in ${A2A_SCHEMA_YAML}: [${missingTypes}]`
+  );
 }
+
+replaceRequiredWithAnnotations(schema.definitions);
 
 const sortedSchema = sortKeysDeep(schema);
 fs.writeFileSync(A2A_SCHEMA_YAML, yaml.dump(sortedSchema, YAML_NO_WRAP));
