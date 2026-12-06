@@ -22,6 +22,7 @@ Runtime is Bun (`>= 1.3.13`) - run `bun install` first. Everything goes through 
 | `task format`              | Prettier-format all YAML (the two sync tasks run it automatically).          |
 | `task lint` / `lint:fix`   | markdownlint over Markdown, minus `.markdownlintignore` (`AGENTS.md`, `CHANGELOG.md`, `node_modules/`). `lint` is a CI gate. |
 | `task check-reachable`     | Asserts streaming-payload schemas (`CreateChatCompletionStreamResponse` and friends) stay reachable from operations - oapi-codegen drops unreachable ones (issue #31). |
+| `task check-proto-required` | Self-checks `scripts/parse-proto-required.js` against inline proto fixtures, one parser rule per case - independent of the mirrored upstream proto. |
 | `task a2a-schema-download` | Downloads `a2a/a2a.proto` at `A2A_REF` (default: the pinned tag) and regenerates `a2a/a2a-schema.{json,yaml}` from it and `a2a/a2a-jsonrpc.proto`. Requires Go + `buf`. |
 | `task mcp-schema-download` | Re-syncs the MCP schema for the pinned protocol version (`MCP_PROTOCOL_VERSION` and `MCP_REF` in `Taskfile.yml`) - bump both pins when a new revision ships. |
 | `task release:dry`         | Previews the next semantic-release version and notes - publishes nothing. Needs `GITHUB_TOKEN`/`GH_TOKEN` exported and push access to `main` (it still runs `git push --dry-run` and the GitHub verifyConditions check, which fails with `ENOGHTOKEN` without a token). |
@@ -30,7 +31,7 @@ The two schema-sync tasks are also `workflow_dispatch` workflows (`a2a-schema-sy
 
 ## Validation
 
-There is no unit-test suite - the sync workflows are the regression net for generated schemas. CI (`.github/workflows/ci.yml`) runs only `bun run lint` and `bun run openapi:lint`, on pushes to `main` and PRs targeting `main` - pushes to other branches without an open PR are not built. When touching streaming response schemas, also run `task check-reachable` - when touching `a2a.proto` or `scripts/`, run `task a2a-schema-download` end to end and diff the output against `main` - it is load-bearing for SDK codegen.
+There is no unit-test suite - the sync workflows are the regression net for generated schemas. CI (`.github/workflows/ci.yml`) runs only `bun run lint` and `bun run openapi:lint`, on pushes to `main` and PRs targeting `main` - pushes to other branches without an open PR are not built. When touching streaming response schemas, also run `task check-reachable` - when touching `scripts/parse-proto-required.js`, run `task check-proto-required` - when touching `a2a.proto` or `scripts/`, run `task a2a-schema-download` end to end and diff the output against `main` - it is load-bearing for SDK codegen.
 
 ## Style
 
@@ -79,7 +80,7 @@ Env vars follow `{UPPER_SNAKE_PROVIDER}_API_URL` / `_API_KEY`.
 
 1. **`buf generate`** - emits per-message `*.jsonschema.strict.bundle.json` files into `a2a/` (`target=json-strict-bundle`).
 2. **`scripts/process-bundle.js`** - merges the bundles into one `a2a-schema.{json,yaml}` under `definitions:`, then strips MkDocs `--8<-- [start:X]` / `[end:X]` snippet markers from descriptions (upstream dropped them in v1.0.1, so this is currently a no-op kept for future revisions) - strips the `lf.a2a.v1.` and `google.protobuf.` prefixes from definition keys **and** `$ref`s (only those two - a further upstream package rename needs this script updated) - rewrites `#/$defs/` -> `#/definitions/` - deletes `patternProperties` (downstream codegen can't handle them) - and removes the bundle files.
-3. **`scripts/add-required-fields.js`** - uses `scripts/parse-proto-required.js` to read `[(google.api.field_behavior) = REQUIRED]` annotations from both protos (`{ MessageName: [camelCaseField, ...] }`) and writes them into both outputs. The plugin also emits a presence-derived `required` array, so `required` ends up derived solely from the annotations - this stage **overwrites** it for annotated messages and **deletes** the plugin's array from every other definition.
+3. **`scripts/add-required-fields.js`** - reads both protos and passes their text to the pure `parseRequiredFields` from `scripts/parse-proto-required.js`, which extracts the `[(google.api.field_behavior) = REQUIRED]` annotations (`{ MessageName: [camelCaseField, ...] }`) - then writes them into both outputs. The plugin also emits a presence-derived `required` array, so `required` ends up derived solely from the annotations - this stage **overwrites** it for annotated messages and **deletes** the plugin's array from every other definition.
 4. **`scripts/check-methods.js`** - fails the sync when the hand-written `A2AMethod` enum in `a2a/a2a-jsonrpc.proto` no longer matches the rpc names of the official `service A2AService` (A2A v1.0 uses them verbatim as JSON-RPC method names, spec section 5.3). When upstream adds or renames an rpc, update the enum.
 
 ## Gotchas
