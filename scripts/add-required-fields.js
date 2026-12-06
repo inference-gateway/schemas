@@ -1,4 +1,5 @@
 const { readA2ASchema, writeA2ASchema } = require('./a2a-schema.js');
+const { A2A_SCHEMA_YAML } = require('./paths.js');
 
 const requiredFieldsMap = require('./parse-proto-required.js');
 
@@ -21,13 +22,14 @@ function replaceRequiredWithAnnotations(definitions) {
 
 const schema = readA2ASchema();
 
-replaceRequiredWithAnnotations(schema.definitions || {});
-
-for (const typeName of Object.keys(requiredFieldsMap)) {
-  if (!schema.definitions || !schema.definitions[typeName]) {
-    console.warn(`⚠ Warning: Type ${typeName} not found in schema`);
-  }
+const missingTypes = Object.keys(requiredFieldsMap).filter((typeName) => !schema.definitions[typeName]);
+if (missingTypes.length > 0) {
+  throw new Error(
+    `Messages with REQUIRED annotations have no definition in ${A2A_SCHEMA_YAML}: [${missingTypes}]`
+  );
 }
+
+replaceRequiredWithAnnotations(schema.definitions);
 
 writeA2ASchema(schema);
 

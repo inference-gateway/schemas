@@ -45,6 +45,8 @@ for (let i = 0; i < lines.length; i++) {
       const fieldName = fieldMatch[1];
       const camelCase = fieldName.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
       requiredFields[currentMessage].push(camelCase);
+    } else {
+      throw new Error(`Cannot parse REQUIRED field in message ${currentMessage}: ${statement.trim()}`);
     }
   }
 
