@@ -3,6 +3,25 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.18.0](https://github.com/inference-gateway/schemas/compare/v1.17.1...v1.18.0) (2026-12-07)
+
+### Features
+
+* **openapi:** add telemetry_metrics_host to config ([#383](https://github.com/inference-gateway/schemas/issues/383)) ([7dd4bbb](https://github.com/inference-gateway/schemas/commit/7dd4bbb22bac2b0ed88305f62a37b4c3d4af85d0)), closes [#378](https://github.com/inference-gateway/schemas/issues/378), references [inference-gateway/inference-gateway#1000](https://github.com/inference-gateway/inference-gateway/issues/1000)
+
+### Bug Fixes
+
+* **a2a:** validate a2a_ref and shell-quote schema ref urls ([#382](https://github.com/inference-gateway/schemas/issues/382)) ([aa418b2](https://github.com/inference-gateway/schemas/commit/aa418b2939f3db8c0de761aeb7a13895999e2d2b))
+
+### Misc
+
+* **deps-dev:** bump prettier from 3.10.1 to 3.10.2 in the npm group ([#380](https://github.com/inference-gateway/schemas/issues/380)) ([11f4c73](https://github.com/inference-gateway/schemas/commit/11f4c734b7d5ed3acb2faac0e01e324c67eb39ea))
+* **deps:** bump actions/setup-node ([#379](https://github.com/inference-gateway/schemas/issues/379)) ([323a276](https://github.com/inference-gateway/schemas/commit/323a276ee35160a70007751394db9b971cd74831))
+
+### Continuous Integration
+
+* **workflows:** scope app tokens to least privilege ([#381](https://github.com/inference-gateway/schemas/issues/381)) ([6433dc7](https://github.com/inference-gateway/schemas/commit/6433dc726184c4d45e4a25d7bd8abf7df3266274))
+
 ## [1.17.1](https://github.com/inference-gateway/schemas/compare/v1.17.0...v1.17.1) (2026-12-06)
 
 ### Improvements
