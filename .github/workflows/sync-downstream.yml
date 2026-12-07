@@ -53,6 +53,7 @@ jobs:
             adk
             rust-adk
             typescript-adk
+          permission-actions: write
 
       - name: Dispatch schemas-sync to downstream repos
         env:
