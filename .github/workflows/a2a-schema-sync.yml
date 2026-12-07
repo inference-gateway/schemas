@@ -16,6 +16,15 @@ jobs:
   sync-a2a-schema:
     runs-on: ubuntu-24.04
     steps:
+      - name: Validate a2a_ref
+        run: |
+          if [[ -n "$A2A_REF" && ( ! "$A2A_REF" =~ ^(refs/(tags|heads)/[A-Za-z0-9._/-]+|[0-9a-f]{40})$ || "$A2A_REF" == *..* ) ]]; then
+            echo "::error::a2a_ref must be empty, refs/tags/<name>, refs/heads/<name> or a 40-char commit SHA, without '..'"
+            exit 1
+          fi
+        env:
+          A2A_REF: ${{ inputs.a2a_ref }}
+
       - uses: actions/create-github-app-token@v3.4.0
         id: app-token
         with:
