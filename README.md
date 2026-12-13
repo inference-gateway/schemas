@@ -66,9 +66,10 @@ Two kinds of files live here:
 
 These schemas are consumed across the [`inference-gateway`](https://github.com/inference-gateway):
 
-- [`inference-gateway`](https://github.com/inference-gateway/inference-gateway) - vendors `openapi.yaml` for Go code generation.
+- [`inference-gateway`](https://github.com/inference-gateway/inference-gateway) - vendors `openapi.yaml` for Go code generation, and `mcp/mcp-schema.{json,yaml}` (its `mcp:schema:download` task, part of `oas-sync`) to generate its `internal/mcp` types.
 - [`sdk`](https://github.com/inference-gateway/sdk), [`python-sdk`](https://github.com/inference-gateway/python-sdk), [`rust-sdk`](https://github.com/inference-gateway/rust-sdk), [`typescript-sdk`](https://github.com/inference-gateway/typescript-sdk) - client SDKs generated from these schemas.
-- [`adk`](https://github.com/inference-gateway/adk), [`rust-adk`](https://github.com/inference-gateway/rust-adk), [`typescript-adk`](https://github.com/inference-gateway/typescript-adk) - agent development kits that generate their A2A types from `a2a/a2a-schema.{json,yaml}`.
+- [`adk`](https://github.com/inference-gateway/adk), [`rust-adk`](https://github.com/inference-gateway/rust-adk), [`typescript-adk`](https://github.com/inference-gateway/typescript-adk) - agent development kits that generate their A2A types from `a2a/a2a-schema.{json,yaml}`. The Go `adk` also downloads `openapi.yaml` (as `providers-schema.yaml`) and regenerates its provider artifacts from it.
+- [`infer-action`](https://github.com/inference-gateway/infer-action) - generates its provider inputs, env wiring and README rows from the `openapi.yaml` `Provider` enum (`scripts/gen-providers.mjs`).
 - [`docs`](https://github.com/inference-gateway/docs) - API reference and guides.
 - [`operator`](https://github.com/inference-gateway/operator) and [`cli`](https://github.com/inference-gateway/cli) - consume the shared types.
 
