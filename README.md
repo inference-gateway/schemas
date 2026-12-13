@@ -17,6 +17,7 @@ the Model Context Protocol (MCP).
 - [Overview](#overview)
 - [Schemas](#schemas)
 - [Layout](#layout)
+- [Using the schemas](#using-the-schemas)
 - [Consumers](#consumers)
 - [Development](#development)
 - [Releases](#releases)
@@ -62,6 +63,17 @@ Two kinds of files live here:
 └── scripts/              # A2A generation pipeline + openapi checks (Bun)
 ```
 
+## Using the schemas
+
+Each release is a git tag. Pin a schema by fetching it at that tag:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/inference-gateway/schemas/refs/tags/v1.18.0/openapi.yaml
+```
+
+The same `refs/tags/vX.Y.Z` value is what a downstream repo's `SCHEMAS_REF` and
+the Sync Downstream `ref` input take.
+
 ## Consumers
 
 These schemas are consumed across the [`inference-gateway`](https://github.com/inference-gateway):
@@ -73,7 +85,17 @@ These schemas are consumed across the [`inference-gateway`](https://github.com/i
 - [`operator`](https://github.com/inference-gateway/operator) and [`cli`](https://github.com/inference-gateway/cli) - consume the shared types.
 
 The `Sync Downstream` workflow (`.github/workflows/sync-downstream.yml`) fans the
-schemas-to-types sync out to the SDKs, the ADKs and the gateway.
+schemas-to-types sync out to the SDKs, the ADKs and the gateway:
+
+```sh
+gh workflow run sync-downstream.yml -f ref=refs/tags/vX.Y.Z -f repository=sdk -f dry_run=true
+```
+
+- `ref` - the schemas ref to sync. Empty resolves the latest release.
+- `repository` - dispatch a single downstream repo. Omit it to dispatch all of
+  `sdk`, `python-sdk`, `rust-sdk`, `typescript-sdk`, `inference-gateway`, `adk`,
+  `rust-adk` and `typescript-adk` - any other value is rejected.
+- `dry_run` - preview the regeneration diff without opening PRs.
 
 ## Development
 
@@ -101,6 +123,22 @@ Common tasks:
 | `task a2a-schema-download` | Sync `a2a/a2a.proto` from upstream and regenerate the A2A schema from both protos (needs Go + buf). |
 | `task mcp-schema-download` | Sync the MCP schema from upstream.                               |
 | `task release:dry`         | Preview the next semantic-release version locally (needs `GITHUB_TOKEN`). |
+
+Override the upstream pins of the two sync tasks:
+
+```sh
+task a2a-schema-download A2A_REF=refs/tags/vX.Y.Z
+task mcp-schema-download MCP_REF=<commit sha>
+```
+
+To have CI run the sync and open the `chore(scope): sync ...` PR for you, dispatch
+the workflow instead (`a2a_ref` takes `refs/tags/<name>`, `refs/heads/<name>` or a
+40-char SHA, empty uses the `Taskfile.yml` pin):
+
+```sh
+gh workflow run a2a-schema-sync.yml -f a2a_ref=refs/tags/vX.Y.Z
+gh workflow run mcp-schema-sync.yml
+```
 
 > See [`AGENTS.md`](AGENTS.md) for the full set of
 > commands, the A2A generation pipeline, and contributor conventions.
