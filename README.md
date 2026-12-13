@@ -32,7 +32,8 @@ the CLI, and the operator.
 
 Two kinds of files live here:
 
-- **Sources of truth** are hand-edited here (`openapi.yaml`).
+- **Sources of truth** are hand-edited here (`openapi.yaml`,
+  `a2a/a2a-jsonrpc.proto`, and the extension specs under `a2a/extensions/`).
 - **Generated / mirrored** files are produced by the tasks below and should
   never be hand-edited - change the generator input (or upstream) and
   regenerate.
@@ -128,8 +129,12 @@ task release:dry
 - Use [Conventional Commits](https://www.conventionalcommits.org) - semantic-release
   derives versions from the commit history.
 - Edit `openapi.yaml` directly - it is the source of truth.
-- Never hand-edit generated or mirrored files (`a2a/a2a-schema.*`,
-  `mcp/mcp-schema.*`) - change the generator input and rerun the task.
+- Never hand-edit generated or mirrored files (`a2a/a2a.proto`,
+  `a2a/a2a-schema.*`, `mcp/mcp-schema.*`) - change the source and rerun the
+  task. `task a2a-schema-download` re-downloads `a2a/a2a.proto` from upstream
+  and overwrites local edits, so change it upstream in
+  [`a2aproject/A2A`](https://github.com/a2aproject/A2A) and bump `A2A_REF` in
+  `Taskfile.yml`. JSON-RPC binding types go in `a2a/a2a-jsonrpc.proto`.
 
 ## License
 
