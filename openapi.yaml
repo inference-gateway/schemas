@@ -1750,6 +1750,7 @@ components:
         - webwright
         - mirelo
         - local
+        - greenpt
       x-provider-configs:
         ollama:
           id: 'ollama'
@@ -2076,6 +2077,19 @@ components:
               name: 'retrieve_video'
               method: 'GET'
               endpoint: '/video-to-sfx/generations/{generation_id}'
+        greenpt:
+          id: 'greenpt'
+          url: 'https://api.greenpt.ai/v1'
+          auth_type: 'bearer'
+          endpoints:
+            models:
+              name: 'list_models'
+              method: 'GET'
+              endpoint: '/models'
+            chat:
+              name: 'chat_completions'
+              method: 'POST'
+              endpoint: '/chat/completions'
     ProviderSpecificResponse:
       type: object
       description: |
@@ -5939,6 +5953,16 @@ components:
                   env: 'MIRELO_API_KEY'
                   type: string
                   description: 'Mirelo API Key'
+                  secret: true
+                - name: greenpt_api_url
+                  env: 'GREENPT_API_URL'
+                  type: string
+                  default: 'https://api.greenpt.ai/v1'
+                  description: 'GreenPT API URL'
+                - name: greenpt_api_key
+                  env: 'GREENPT_API_KEY'
+                  type: string
+                  description: 'GreenPT API Key'
                   secret: true
           - routing:
               title: 'Routing'
