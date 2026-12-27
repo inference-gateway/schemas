@@ -3,6 +3,29 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.19.0](https://github.com/inference-gateway/schemas/compare/v1.18.0...v1.19.0) (2026-12-27)
+
+### Features
+
+* **openapi:** add greenpt provider ([#397](https://github.com/inference-gateway/schemas/issues/397)) ([226836e](https://github.com/inference-gateway/schemas/commit/226836e1091be7921296ad0b9d5f81c592d42f5f)), closes [#396](https://github.com/inference-gateway/schemas/issues/396)
+
+### Documentation
+
+* list mcp, adk openapi and infer-action consumers ([#389](https://github.com/inference-gateway/schemas/issues/389)) ([c1d1ccf](https://github.com/inference-gateway/schemas/commit/c1d1ccf945fbdd39d830aede6aac3e684ff4ba29))
+* **openapi:** align examples with gateway ids, env var and errors ([#391](https://github.com/inference-gateway/schemas/issues/391)) ([45cf510](https://github.com/inference-gateway/schemas/commit/45cf510b7ebc144522f2fea9472b57698ba84d40)), closes [#386](https://github.com/inference-gateway/schemas/issues/386)
+* **readme:** add schema pinning and sync workflow examples ([#390](https://github.com/inference-gateway/schemas/issues/390)) ([ec4865c](https://github.com/inference-gateway/schemas/commit/ec4865cb1e949bd8e34af06d621d2e0f314720ee))
+* **readme:** list mirrored a2a.proto and hand-written a2a sources ([#388](https://github.com/inference-gateway/schemas/issues/388)) ([d746d58](https://github.com/inference-gateway/schemas/commit/d746d586aa934e7e510e5bfc7915a5e8b89f0c6c)), closes [#385](https://github.com/inference-gateway/schemas/issues/385)
+
+### Misc
+
+* **deps-dev:** bump the npm group with 5 updates ([#394](https://github.com/inference-gateway/schemas/issues/394)) ([cfe07af](https://github.com/inference-gateway/schemas/commit/cfe07afe8bc3454e02a4dd756949ff4093c40f4e))
+* **deps:** bump peter-evans/create-pull-request ([#393](https://github.com/inference-gateway/schemas/issues/393)) ([321fb79](https://github.com/inference-gateway/schemas/commit/321fb791218fada9ff917e3f7e48e62c93abb62f))
+* **deps:** bump the npm group with 2 updates ([#392](https://github.com/inference-gateway/schemas/issues/392)) ([3ea01b6](https://github.com/inference-gateway/schemas/commit/3ea01b6e03099913f32fb3c5c9bcba813f8a63af))
+
+### Continuous Integration
+
+* set up orchestrators from repos.yaml ([#395](https://github.com/inference-gateway/schemas/issues/395)) ([670f70a](https://github.com/inference-gateway/schemas/commit/670f70a10ce5433c147a9028b507d89f8dc08a81))
+
 ## [1.18.0](https://github.com/inference-gateway/schemas/compare/v1.17.1...v1.18.0) (2026-12-07)
 
 ### Features
