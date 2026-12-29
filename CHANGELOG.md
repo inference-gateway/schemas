@@ -3,6 +3,17 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.20.0](https://github.com/inference-gateway/schemas/compare/v1.19.0...v1.20.0) (2026-12-29)
+
+### Features
+
+* **openapi:** add martllm provider ([#400](https://github.com/inference-gateway/schemas/issues/400)) ([e556a63](https://github.com/inference-gateway/schemas/commit/e556a63c4588fa0e9c762623455e0b5aba6d28c5))
+
+### Misc
+
+* **deps:** bump actions/create-github-app-token ([#398](https://github.com/inference-gateway/schemas/issues/398)) ([b06c968](https://github.com/inference-gateway/schemas/commit/b06c968ff8ff0e8706f442bbc23eccdfce0afb42))
+* **deps:** bump the npm group with 5 updates ([#399](https://github.com/inference-gateway/schemas/issues/399)) ([7999930](https://github.com/inference-gateway/schemas/commit/7999930c5159276fe35cfb082095ca7263609465))
+
 ## [1.19.0](https://github.com/inference-gateway/schemas/compare/v1.18.0...v1.19.0) (2026-12-27)
 
 ### Features
