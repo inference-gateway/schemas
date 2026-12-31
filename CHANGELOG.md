@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.21.0](https://github.com/inference-gateway/schemas/compare/v1.20.0...v1.21.0) (2026-12-31)
+
+### Features
+
+* **openapi:** add nexroute provider ([#401](https://github.com/inference-gateway/schemas/issues/401)) ([f00fd98](https://github.com/inference-gateway/schemas/commit/f00fd98d60d292c4b35d7ea72b3537f383cb0f6d))
+
 ## [1.20.0](https://github.com/inference-gateway/schemas/compare/v1.19.0...v1.20.0) (2026-12-29)
 
 ### Features
