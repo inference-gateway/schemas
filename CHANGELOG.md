@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file. See
 [Conventional Commits](https://www.conventionalcommits.org) for commit guidelines.
 
+## [1.22.0](https://github.com/inference-gateway/schemas/compare/v1.21.0...v1.22.0) (2027-01-01)
+
+### Features
+
+* **openapi:** accept none, xhigh and max as reasoning effort ([#402](https://github.com/inference-gateway/schemas/issues/402)) ([d7ce4f1](https://github.com/inference-gateway/schemas/commit/d7ce4f1c6aaebb304da2ea92feebf96773d7d5c4)), references [inference-gateway/inference-gateway#1042](https://github.com/inference-gateway/inference-gateway/issues/1042)
+
 ## [1.21.0](https://github.com/inference-gateway/schemas/compare/v1.20.0...v1.21.0) (2026-12-31)
 
 ### Features
